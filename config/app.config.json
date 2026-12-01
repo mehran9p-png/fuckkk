@@ -1,0 +1,17 @@
+{
+  "app_name": "Wealth & Market Intelligence",
+  "app_name_fa": "سامانه هوشمند بازار و مدیریت ثروت",
+  "default_locale": "fa-IR",
+  "supported_locales": [
+    "fa-IR",
+    "en-US"
+  ],
+  "default_display_currency": "IRT",
+  "routing_mode": "hash",
+  "worker_url_env_var": "VITE_WORKER_URL",
+  "static_data_base_path": "./data",
+  "disclaimers": {
+    "fa": "این سامانه صرفاً ابزار تحلیل داده و آموزش است و مشاوره مالی، سرمایه‌گذاری یا حقوقی محسوب نمی‌شود. عملکرد گذشته تضمینی برای نتایج آینده نیست و تمامی تصمیم‌ها با مسئولیت شخصی کاربر انجام می‌شود.",
+    "en": "This application is for informational and analytical purposes only and does not constitute financial, investment, or legal advice. Past accuracy and backtest results do not guarantee future performance."
+  }
+}

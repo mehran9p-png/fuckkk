@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-01T00:00:00Z",
+  "methodology_notes": "Bootstrap placeholder — run Update Market Data workflow to compute walk-forward backtests.",
+  "by_signal_type": [],
+  "signal_log": []
+}

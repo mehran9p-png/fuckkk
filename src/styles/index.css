@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Vazirmatn', 'Space Grotesk', system-ui, sans-serif;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cyan-400;
+  }
+}
+
+.cyber-bg-gradient {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.14), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.14), transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.10), transparent 40%);
+}
+
+.dark .cyber-bg-gradient {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.16), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(168, 85, 247, 0.18), transparent 38%),
+    radial-gradient(circle at 50% 92%, rgba(236, 72, 153, 0.12), transparent 40%);
+}
+
+.card {
+  @apply rounded-2xl border border-cyan-500/20 bg-white/75 p-4 shadow-sm backdrop-blur-xl transition duration-200 hover:border-cyan-400/45 hover:shadow-neon-cyan dark:border-cyan-400/20 dark:bg-slate-900/65 dark:hover:border-violet-400/50 dark:hover:shadow-neon-violet;
+}
+
+.neon-title {
+  @apply font-display bg-gradient-to-r from-cyan-500 via-violet-500 to-fuchsia-500 bg-clip-text text-transparent dark:from-cyan-300 dark:via-violet-300 dark:to-pink-400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
+  }
+}

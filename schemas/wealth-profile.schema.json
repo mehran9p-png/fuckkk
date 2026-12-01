@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wealth-market-intel.local/schemas/wealth-profile.schema.json",
+  "title": "WealthProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "updated_at",
+    "display_currency",
+    "assets",
+    "income_streams",
+    "monthly_expenses",
+    "debts",
+    "goals",
+    "income_from_capital_config"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "display_currency": {
+      "type": "string",
+      "enum": [
+        "IRT",
+        "IRR",
+        "USD"
+      ]
+    },
+    "emergency_fund_target_months": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 36,
+      "default": 6
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "category",
+          "quantity",
+          "currency",
+          "valuation_mode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "cash",
+              "usd",
+              "gold",
+              "crypto",
+              "stocks",
+              "real_estate",
+              "bank_deposit",
+              "fixed_income_fund"
+            ]
+          },
+          "symbol": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 0
+          },
+          "avg_buy_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "manual_unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "annual_yield_pct": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "IRT",
+              "IRR",
+              "USD",
+              "USDT"
+            ]
+          },
+          "valuation_mode": {
+            "type": "string",
+            "enum": [
+              "live_symbol",
+              "manual"
+            ]
+          },
+          "liquid": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    "income_streams": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "monthly_amount",
+          "currency",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "monthly_amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "IRT",
+              "IRR",
+              "USD"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "salary",
+              "freelance",
+              "dividend",
+              "interest",
+              "rent",
+              "other"
+            ]
+          }
+        }
+      }
+    },
+    "monthly_expenses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "monthly_budget",
+          "actual_amount",
+          "currency",
+          "essential"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "monthly_budget": {
+            "type": "number",
+            "minimum": 0
+          },
+          "actual_amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "IRT",
+              "IRR",
+              "USD"
+            ]
+          },
+          "essential": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "debts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "balance",
+          "apr_pct",
+          "min_monthly_payment",
+          "currency"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "balance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "apr_pct": {
+            "type": "number",
+            "minimum": 0
+          },
+          "min_monthly_payment": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "IRT",
+              "IRR",
+              "USD"
+            ]
+          },
+          "due_day": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "maximum": 31
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "target_amount",
+          "current_saved",
+          "currency",
+          "target_date"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "target_amount": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "current_saved": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "IRT",
+              "IRR",
+              "USD"
+            ]
+          },
+          "target_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    "income_from_capital_config": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "investable_capital",
+        "currency",
+        "risk_tolerance",
+        "monthly_spending_target",
+        "horizon_years",
+        "withdrawal_rule"
+      ],
+      "properties": {
+        "investable_capital": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "IRT",
+            "IRR",
+            "USD"
+          ]
+        },
+        "risk_tolerance": {
+          "type": "string",
+          "enum": [
+            "conservative",
+            "balanced",
+            "aggressive"
+          ]
+        },
+        "monthly_spending_target": {
+          "type": "number",
+          "minimum": 0
+        },
+        "inflation_assumption_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "horizon_years": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 40
+        },
+        "monte_carlo_runs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 5000,
+          "default": 1000
+        },
+        "withdrawal_rule": {
+          "type": "string",
+          "enum": [
+            "yield_only",
+            "fixed_real",
+            "guardrail_dynamic"
+          ]
+        },
+        "rebalance_threshold_pct": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 25,
+          "default": 5
+        }
+      }
+    }
+  }
+}

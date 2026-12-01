@@ -1,0 +1,27 @@
+{
+  "default_cooldown_minutes": 60,
+  "max_alerts_per_user": 50,
+  "quiet_hours_local": {
+    "enabled": false,
+    "start": "23:00",
+    "end": "07:00"
+  },
+  "channels": {
+    "browser": {
+      "enabled_by_default": true
+    },
+    "telegram": {
+      "enabled_by_default": false,
+      "requires_github_secrets": [
+        "TELEGRAM_BOT_TOKEN",
+        "TELEGRAM_CHAT_ID"
+      ]
+    },
+    "fcm": {
+      "enabled_by_default": false,
+      "requires_github_secrets": [
+        "FCM_SERVICE_ACCOUNT_JSON"
+      ]
+    }
+  }
+}

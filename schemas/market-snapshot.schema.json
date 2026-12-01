@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wealth-market-intel.local/schemas/market-snapshot.schema.json",
+  "title": "MarketSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "last_known_good",
+    "source_health",
+    "fx_rates",
+    "assets"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "last_known_good": {
+      "type": "boolean",
+      "description": "True if one or more feeds failed and cached last-known-good values were served."
+    },
+    "source_health": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "status",
+          "last_success_at",
+          "failures_count",
+          "fallback_used"
+        ],
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "green",
+              "yellow",
+              "red"
+            ]
+          },
+          "last_success_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "failures_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "fallback_used": {
+            "type": "boolean"
+          },
+          "error_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "fx_rates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "usd_to_irt",
+        "usdt_to_irt",
+        "updated_at"
+      ],
+      "properties": {
+        "usd_to_irt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "usdt_to_irt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "eur_to_irt": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "name",
+          "market",
+          "price",
+          "currency",
+          "timestamp",
+          "source",
+          "last_known_good"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name_fa": {
+            "type": "string"
+          },
+          "market": {
+            "type": "string",
+            "enum": [
+              "crypto",
+              "fx",
+              "gold",
+              "iran_stock",
+              "iran_fund"
+            ]
+          },
+          "price": {
+            "type": "number",
+            "minimum": 0
+          },
+          "currency": {
+            "type": "string",
+            "enum": [
+              "USD",
+              "USDT",
+              "IRT",
+              "IRR"
+            ]
+          },
+          "change_24h_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "change_7d_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "change_30d_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volume_24h": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "high_24h": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "low_24h": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stale_after_sec": {
+            "type": "integer",
+            "minimum": 15,
+            "default": 300
+          },
+          "last_known_good": {
+            "type": "boolean"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

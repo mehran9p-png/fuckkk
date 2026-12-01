@@ -1,0 +1,17 @@
+name = "wealth-market-intel-worker"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://YOUR_GITHUB_USER.github.io,http://localhost:5173"
+CACHE_TTL_SECONDS = "30"
+
+# Optional free-tier KV namespace for per-user FCM push token & alert-rule storage
+# (Not needed if using public FCM topic subscriptions only.)
+# [[kv_namespaces]]
+# binding = "PUSH_SUBSCRIPTIONS_KV"
+# id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Set secrets via `wrangler secret put`:
+# - GEMINI_API_KEY (optional, interactive AI Advisor proxy)
+# - ACTION_AUTH_TOKEN (optional, authenticates GitHub Actions reading PUSH_SUBSCRIPTIONS_KV)

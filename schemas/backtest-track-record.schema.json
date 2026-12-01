@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wealth-market-intel.local/schemas/backtest-track-record.schema.json",
+  "title": "BacktestTrackRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "methodology_notes",
+    "by_signal_type",
+    "signal_log"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "methodology_notes": {
+      "type": "string"
+    },
+    "by_signal_type": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "signal_type",
+          "market_scope",
+          "data_source",
+          "lookback_days",
+          "min_trades_threshold",
+          "insufficient_sample",
+          "oos_ratio",
+          "sample_size",
+          "win_rate",
+          "avg_win_pct",
+          "avg_loss_pct",
+          "profit_factor",
+          "max_drawdown_pct",
+          "expectancy_pct",
+          "in_sample",
+          "out_of_sample",
+          "honesty_caveats"
+        ],
+        "properties": {
+          "signal_type": {
+            "type": "string"
+          },
+          "market_scope": {
+            "type": "string",
+            "enum": [
+              "crypto",
+              "iran"
+            ]
+          },
+          "data_source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "symbols_tested": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "lookback_days": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "min_trades_threshold": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "insufficient_sample": {
+            "type": "boolean"
+          },
+          "oos_ratio": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "exclusiveMaximum": 1
+          },
+          "sample_size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "win_rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "avg_win_pct": {
+            "type": "number"
+          },
+          "avg_loss_pct": {
+            "type": "number"
+          },
+          "profit_factor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "max_drawdown_pct": {
+            "type": "number",
+            "maximum": 0
+          },
+          "expectancy_pct": {
+            "type": "number"
+          },
+          "fee_slippage_bps": {
+            "type": "number",
+            "minimum": 0
+          },
+          "in_sample": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sample_size",
+              "win_rate",
+              "avg_win_pct",
+              "avg_loss_pct",
+              "profit_factor",
+              "max_drawdown_pct",
+              "expectancy_pct"
+            ],
+            "properties": {
+              "sample_size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "win_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "avg_win_pct": {
+                "type": "number"
+              },
+              "avg_loss_pct": {
+                "type": "number"
+              },
+              "profit_factor": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "max_drawdown_pct": {
+                "type": "number",
+                "maximum": 0
+              },
+              "expectancy_pct": {
+                "type": "number"
+              }
+            }
+          },
+          "out_of_sample": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sample_size",
+              "win_rate",
+              "avg_win_pct",
+              "avg_loss_pct",
+              "profit_factor",
+              "max_drawdown_pct",
+              "expectancy_pct"
+            ],
+            "properties": {
+              "sample_size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "win_rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "avg_win_pct": {
+                "type": "number"
+              },
+              "avg_loss_pct": {
+                "type": "number"
+              },
+              "profit_factor": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "max_drawdown_pct": {
+                "type": "number",
+                "maximum": 0
+              },
+              "expectancy_pct": {
+                "type": "number"
+              }
+            }
+          },
+          "honesty_caveats": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "signal_log": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "issued_at",
+          "symbol",
+          "signal_type",
+          "bias",
+          "entry_price",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "signal_type": {
+            "type": "string"
+          },
+          "bias": {
+            "type": "string",
+            "enum": [
+              "bullish",
+              "neutral",
+              "bearish"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "entry_price": {
+            "type": "number"
+          },
+          "evaluated_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "exit_price": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "return_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "hit_target",
+              "stopped_out",
+              "expired"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

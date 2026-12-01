@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wealth-market-intel.local/schemas/analysis-signal.schema.json",
+  "title": "AnalysisSignalBatch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "market_scope",
+    "disclaimer",
+    "items"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "market_scope": {
+      "type": "string",
+      "enum": [
+        "crypto",
+        "iran"
+      ]
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 10
+    },
+    "correlation_matrix": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "timeframe",
+          "regime",
+          "data_points_used",
+          "indicators",
+          "signal"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "timeframe": {
+            "type": "string",
+            "enum": [
+              "1h",
+              "4h",
+              "1d",
+              "1w"
+            ]
+          },
+          "regime": {
+            "type": "string",
+            "enum": [
+              "trending_up",
+              "trending_down",
+              "ranging",
+              "high_volatility",
+              "insufficient_data"
+            ]
+          },
+          "data_points_used": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "indicators": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "close": {
+                "type": "number"
+              },
+              "rsi_14": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "macd": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "macd_signal": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "macd_hist": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ema_20": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ema_50": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "ema_200": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "atr_14": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "bb_upper": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "bb_lower": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "volatility_30d_annualized_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "drawdown_from_ath_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "maximum": 0
+              }
+            }
+          },
+          "derivatives": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "funding_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "open_interest_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "open_interest_change_24h_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "long_short_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "liquidations_24h_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              }
+            }
+          },
+          "onchain_fundamental": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "market_cap_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "exchange_netflow_24h": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "active_addresses_24h": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "mvrv_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "nvt_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "tvl_usd": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "circulating_supply_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          },
+          "macro": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "dxy": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "us10y_yield_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "btc_dominance_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "fear_greed_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "global_liquidity_trend": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "enum": [
+                  "expanding",
+                  "neutral",
+                  "contracting",
+                  null
+                ]
+              },
+              "iran_inflation_yoy_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "iran": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "real_buyer_power": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "real_seller_power": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "real_buyer_to_seller_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "real_money_flow_irt": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "legal_buy_share_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "legal_sell_share_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 100
+              },
+              "pe_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "eps": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "pb_ratio": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "order_book_strength": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": -1,
+                "maximum": 1
+              },
+              "volume_vs_30d_avg": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "sector_name": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "data_availability": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string",
+                  "enum": [
+                    "available",
+                    "unavailable"
+                  ]
+                }
+              }
+            }
+          },
+          "signal": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "signal_type",
+              "bias",
+              "composite_score",
+              "confidence",
+              "entry_zone",
+              "stop_loss",
+              "targets",
+              "risk_reward",
+              "invalidation_text",
+              "historical_win_rate",
+              "sample_size"
+            ],
+            "properties": {
+              "signal_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "bias": {
+                "type": "string",
+                "enum": [
+                  "bullish",
+                  "neutral",
+                  "bearish"
+                ]
+              },
+              "composite_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "entry_zone": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "required": [
+                  "low",
+                  "high"
+                ],
+                "properties": {
+                  "low": {
+                    "type": "number"
+                  },
+                  "high": {
+                    "type": "number"
+                  }
+                }
+              },
+              "stop_loss": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "targets": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "label",
+                    "price"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "price": {
+                      "type": "number"
+                    },
+                    "r_multiple": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "risk_reward": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "invalidation_level": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "invalidation_text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "historical_win_rate": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 1
+              },
+              "sample_size": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "key_levels": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "support": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  },
+                  "resistance": {
+                    "type": "array",
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "combined_mtf_signals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol",
+          "mtf_composite_score",
+          "mtf_bias",
+          "alignment",
+          "timeframes_used",
+          "confidence"
+        ],
+        "properties": {
+          "symbol": {
+            "type": "string"
+          },
+          "mtf_composite_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "mtf_bias": {
+            "type": "string",
+            "enum": [
+              "bullish",
+              "neutral",
+              "bearish"
+            ]
+          },
+          "alignment": {
+            "type": "string",
+            "enum": [
+              "full_bullish",
+              "full_bearish",
+              "mixed"
+            ]
+          },
+          "timeframes_used": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "rsi_divergence_1d": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "bullish",
+              "bearish",
+              "none",
+              null
+            ]
+          },
+          "vp_poc_1d": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "volatility_30d_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "risk_reward_1d": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "boards": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "top_opportunities",
+        "high_risk_board"
+      ],
+      "properties": {
+        "top_opportunities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "symbol",
+              "mtf_composite_score",
+              "mtf_bias",
+              "reasons"
+            ],
+            "properties": {
+              "symbol": {
+                "type": "string"
+              },
+              "mtf_composite_score": {
+                "type": "number"
+              },
+              "mtf_bias": {
+                "type": "string"
+              },
+              "risk_reward": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "reasons": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "high_risk_board": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "symbol",
+              "risk_score",
+              "risk_flags"
+            ],
+            "properties": {
+              "symbol": {
+                "type": "string"
+              },
+              "risk_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "volatility_30d_pct": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "risk_flags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "market_breadth": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "total_stocks",
+        "advancing",
+        "declining",
+        "unchanged",
+        "advance_decline_ratio",
+        "net_real_money_flow_irt"
+      ],
+      "properties": {
+        "total_stocks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "advancing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "declining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unchanged": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "advance_decline_ratio": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "pct_above_ema20": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "net_real_money_flow_irt": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "sector_rotation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sector_name",
+          "stock_count",
+          "avg_change_pct",
+          "total_value_irt",
+          "net_real_money_flow_irt",
+          "phase"
+        ],
+        "properties": {
+          "sector_name": {
+            "type": "string"
+          },
+          "stock_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "avg_change_pct": {
+            "type": "number"
+          },
+          "total_value_irt": {
+            "type": "number",
+            "minimum": 0
+          },
+          "net_real_money_flow_irt": {
+            "type": "number"
+          },
+          "avg_buyer_power_ratio": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "leading",
+              "improving",
+              "weakening",
+              "lagging"
+            ]
+          }
+        }
+      }
+    },
+    "data_availability": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "available_count",
+          "total_count",
+          "status"
+        ],
+        "properties": {
+          "available_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "total_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "available",
+              "partial",
+              "unavailable"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

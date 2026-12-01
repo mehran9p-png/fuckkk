@@ -1,0 +1,110 @@
+{
+  "as_of": "2026-12-01",
+  "is_placeholder": true,
+  "user_editable": true,
+  "disclaimer": "All return, volatility, and inflation figures below are illustrative, user-editable placeholders—not forecasts. Adjust them in the UI to match your own assumptions.",
+  "macro_assumptions": {
+    "inflation_pct": 35.0,
+    "currency": "IRT",
+    "is_placeholder": true,
+    "user_editable": true
+  },
+  "asset_class_assumptions_annual": {
+    "bank_deposit": {
+      "nominal_return_pct": 22.0,
+      "volatility_pct": 1.0,
+      "monthly_cash_yield_pct": 1.83,
+      "is_placeholder": true,
+      "user_editable": true
+    },
+    "fixed_income_fund": {
+      "nominal_return_pct": 30.0,
+      "volatility_pct": 3.0,
+      "monthly_cash_yield_pct": 2.4,
+      "is_placeholder": true,
+      "user_editable": true
+    },
+    "gold": {
+      "nominal_return_pct": 36.0,
+      "volatility_pct": 22.0,
+      "monthly_cash_yield_pct": 0.0,
+      "is_placeholder": true,
+      "user_editable": true
+    },
+    "stocks": {
+      "nominal_return_pct": 38.0,
+      "volatility_pct": 32.0,
+      "monthly_cash_yield_pct": 0.6,
+      "is_placeholder": true,
+      "user_editable": true
+    },
+    "crypto": {
+      "nominal_return_pct": 48.0,
+      "volatility_pct": 65.0,
+      "monthly_cash_yield_pct": 0.0,
+      "is_placeholder": true,
+      "user_editable": true
+    }
+  },
+  "scenarios": {
+    "conservative": {
+      "label_fa": "محافظه‌کار",
+      "allocation_pct": {
+        "bank_deposit": 35,
+        "fixed_income_fund": 35,
+        "gold": 20,
+        "stocks": 10,
+        "crypto": 0
+      },
+      "real_withdrawal_guardrails_pct": {
+        "target_real_withdrawal_pct": 3.0,
+        "floor_real_withdrawal_pct": 2.5,
+        "ceiling_real_withdrawal_pct": 3.5,
+        "note": "Annual withdrawal expressed in REAL (inflation-adjusted) purchasing-power terms to preserve principal."
+      }
+    },
+    "balanced": {
+      "label_fa": "متعادل",
+      "allocation_pct": {
+        "bank_deposit": 15,
+        "fixed_income_fund": 25,
+        "gold": 30,
+        "stocks": 20,
+        "crypto": 10
+      },
+      "real_withdrawal_guardrails_pct": {
+        "target_real_withdrawal_pct": 3.5,
+        "floor_real_withdrawal_pct": 3.0,
+        "ceiling_real_withdrawal_pct": 4.2,
+        "note": "Annual withdrawal expressed in REAL (inflation-adjusted) purchasing-power terms to preserve principal."
+      }
+    },
+    "aggressive": {
+      "label_fa": "جسورانه",
+      "allocation_pct": {
+        "bank_deposit": 5,
+        "fixed_income_fund": 10,
+        "gold": 25,
+        "stocks": 35,
+        "crypto": 25
+      },
+      "real_withdrawal_guardrails_pct": {
+        "target_real_withdrawal_pct": 4.0,
+        "floor_real_withdrawal_pct": 3.2,
+        "ceiling_real_withdrawal_pct": 5.0,
+        "note": "Annual withdrawal expressed in REAL (inflation-adjusted) purchasing-power terms; higher drawdown risk requires dynamic cuts."
+      }
+    }
+  },
+  "monte_carlo": {
+    "default_runs": 1000,
+    "percentiles": [
+      5,
+      25,
+      50,
+      75,
+      95
+    ],
+    "rebalance_drift_threshold_pct": 5.0
+  }
+}
