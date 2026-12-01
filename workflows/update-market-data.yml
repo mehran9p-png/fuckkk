@@ -1,0 +1,119 @@
+name: Update Market Data, Quant Analysis & AI Brief
+
+on:
+  schedule:
+    # Twice daily: 06:00 & 18:00 Tehran time (UTC+03:30) = 02:30 & 14:30 UTC
+    - cron: '30 2,14 * * *'
+  workflow_dispatch:
+    inputs:
+      bootstrap:
+        description: 'First-run bootstrap (fetch all markets & generate initial AI briefs)'
+        required: false
+        default: 'true'
+        type: boolean
+
+permissions:
+  contents: write
+
+# Shared concurrency group for all data-writing workflows to prevent concurrent push conflicts
+concurrency:
+  group: data-branch-write
+  cancel-in-progress: false
+
+jobs:
+  fetch-and-analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Fetch Crypto & Iran market prices
+        run: python3 scripts/fetch_prices.py
+
+      - name: Fetch News & Economic Calendar
+        run: python3 scripts/fetch_news_calendar.py
+
+      - name: Run walk-forward backtests & track-record update
+        run: python3 scripts/backtest_signals.py
+
+      - name: Run Crypto & Iran quant analysis
+        run: |
+          python3 scripts/analyze_crypto.py
+          python3 scripts/analyze_iran.py
+
+      - name: Validate all schemas and generated JSON
+        run: python3 scripts/validate_schemas.py
+
+      - name: Commit & push market snapshots (rebase + 3 retries)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/prices public/data/news public/data/analysis public/data/backtests
+          if git diff --cached --quiet; then
+            echo "No market data changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): update market prices, analysis & backtests [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            echo "Push attempt $i failed; retrying..."
+            sleep 5
+          done
+
+  daily-ai-brief:
+    needs: fetch-and-analyze
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main (with fresh analysis snapshots)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install Python dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Generate strictly validated AI narratives (Crypto & Iran)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "GEMINI_API_KEY secret not configured; skipping AI brief generation."
+            exit 0
+          fi
+          python3 scripts/run_ai_layer.py --scope all
+
+      - name: Validate all schemas and AI outputs
+        run: python3 scripts/validate_schemas.py
+
+      - name: Commit & push validated AI briefs (rebase + 3 retries)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/ai
+          if git diff --cached --quiet; then
+            echo "No AI brief changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(ai): publish validated daily market briefs [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin main && break
+            echo "Push attempt $i failed; retrying..."
+            sleep 5
+          done
